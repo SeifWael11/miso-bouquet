@@ -15,7 +15,7 @@
       background: #000;
       color: #ffe1d7;
       font-family: Georgia, "Times New Roman", serif;
-      min-height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -70,23 +70,23 @@
       box-shadow: 0 0 35px rgba(255, 130, 150, 0.45);
     }
 
-    /* حاوية البوكيه والنصوص */
+    /* حاوية البوكيه والنصوص متظبطة للموبايل والكمبيوتر */
     #stage {
       position: relative;
       z-index: 5;
-      width: min(92vw, 500px);
-      height: 100vh;
+      width: min(94vw, 500px);
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 12px 24px;
+      padding: 12px 10px 18px;
       pointer-events: none;
     }
 
     .bouquet-wrap {
       position: relative;
-      height: min(56vh, 480px);
+      height: min(46dvh, 420px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -104,21 +104,21 @@
     #bouquet {
       height: 100%;
       width: auto;
-      max-width: 90vw;
+      max-width: 88vw;
       object-fit: contain;
-      /* يبدأ مخفي بالكامل من تحت لفوق */
       clip-path: inset(100% 0 0 0);
       filter: drop-shadow(0 0 18px rgba(255, 180, 190, 0.15));
     }
 
     #miso-name {
-      font-size: clamp(2.4rem, 6.5vw, 3.5rem);
+      font-size: clamp(2.1rem, 6.5vw, 3.2rem);
       font-style: italic;
       color: #ffe1d7;
       text-shadow:
         0 0 10px rgba(255, 130, 150, 0.8),
         0 0 24px rgba(255, 130, 150, 0.55);
-      margin-top: 6px;
+      margin-top: 4px;
+      margin-bottom: 6px;
       opacity: 1;
       animation: glowPulse 2.4s ease-in-out infinite;
     }
@@ -137,20 +137,21 @@
     }
 
     #message-box {
-      margin-top: 12px;
+      margin-top: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       text-align: center;
       width: 100%;
+      padding: 0 6px;
     }
 
     .msg-line {
       font-style: italic;
-      font-size: clamp(0.9rem, 2.8vw, 1.05rem);
-      line-height: 1.4;
+      font-size: clamp(0.82rem, 3.4vw, 1rem);
+      line-height: 1.35;
       color: #ffe1e8;
       text-shadow: 0 0 10px rgba(255, 170, 190, 0.4);
     }
@@ -242,16 +243,13 @@
         const progress = Math.min(1, elapsed / REVEAL_MS);
         const ease = easeInOut(progress);
 
-        // كشف البوكيه من تحت لفوق
         const topHiddenPercent = (1 - ease) * 100;
         bouquetEl.style.clipPath = `inset(${topHiddenPercent}% 0 0 0)`;
 
-        // حركة طفو بعد ما يكتمل
         if (progress >= 1 && !bouquetWrap.classList.contains("floating")) {
           bouquetWrap.classList.add("floating");
         }
 
-        // النجمة المضيئة (Comet)
         const rect = bouquetWrap.getBoundingClientRect();
         if (progress < 1) {
           const cx = rect.left + rect.width / 2;
@@ -292,7 +290,6 @@
           }
         }
 
-        // النجوم اللامعة حوالين البوكيه
         if (elapsed > 400) {
           for (const s of sparkles) {
             const pulse = Math.max(0, Math.sin(frame * s.speed + s.phase));
