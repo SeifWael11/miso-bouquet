@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>For Miso</title>
   <style>
     * {
@@ -11,15 +11,13 @@
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       background: #000;
       color: #ffe1d7;
       font-family: Georgia, "Times New Roman", serif;
-      height: 100dvh;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       position: relative;
     }
 
@@ -29,9 +27,9 @@
       width: 100%;
       height: 100%;
       display: block;
+      z-index: 1;
     }
 
-    /* شاشة البداية الأنيقة لتشغيل الصوت في المتصفح */
     #start-overlay {
       position: fixed;
       inset: 0;
@@ -61,35 +59,29 @@
       cursor: pointer;
       letter-spacing: 0.8px;
       box-shadow: 0 0 25px rgba(255, 130, 150, 0.25);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
-    #start-btn:hover {
-      transform: scale(1.05);
-      background: rgba(255, 130, 150, 0.12);
-      box-shadow: 0 0 35px rgba(255, 130, 150, 0.45);
-    }
-
-    /* حاوية البوكيه والنصوص متظبطة للموبايل والكمبيوتر */
     #stage {
       position: relative;
       z-index: 5;
-      width: min(94vw, 500px);
+      width: 100%;
       height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 12px 10px 18px;
+      justify-content: space-between;
+      padding: 4vh 10px 4vh;
       pointer-events: none;
     }
 
     .bouquet-wrap {
-      position: relative;
-      height: min(46dvh, 420px);
+      flex: 1 1 auto;
+      max-height: 50vh;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .bouquet-wrap.floating {
@@ -98,28 +90,32 @@
 
     @keyframes floatY {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-5px); }
     }
 
     #bouquet {
-      height: 100%;
+      max-height: 50vh;
+      max-width: 85vw;
       width: auto;
-      max-width: 88vw;
+      height: auto;
       object-fit: contain;
       clip-path: inset(100% 0 0 0);
-      filter: drop-shadow(0 0 18px rgba(255, 180, 190, 0.15));
+      filter: drop-shadow(0 0 16px rgba(255, 180, 190, 0.15));
+    }
+
+    #text-section {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      margin-top: 1vh;
     }
 
     #miso-name {
-      font-size: clamp(2.1rem, 6.5vw, 3.2rem);
+      font-size: clamp(1.8rem, 5.5vw, 2.6rem);
       font-style: italic;
       color: #ffe1d7;
-      text-shadow:
-        0 0 10px rgba(255, 130, 150, 0.8),
-        0 0 24px rgba(255, 130, 150, 0.55);
-      margin-top: 4px;
       margin-bottom: 6px;
-      opacity: 1;
       animation: glowPulse 2.4s ease-in-out infinite;
     }
 
@@ -137,23 +133,18 @@
     }
 
     #message-box {
-      margin-top: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 5px;
-      text-align: center;
-      width: 100%;
-      padding: 0 6px;
+      gap: 4px;
     }
 
     .msg-line {
       font-style: italic;
-      font-size: clamp(0.82rem, 3.4vw, 1rem);
+      font-size: clamp(0.82rem, 3.2vw, 0.98rem);
       line-height: 1.35;
       color: #ffe1e8;
-      text-shadow: 0 0 10px rgba(255, 170, 190, 0.4);
+      text-shadow: 0 0 8px rgba(255, 170, 190, 0.4);
     }
   </style>
 </head>
@@ -169,12 +160,14 @@
     <div class="bouquet-wrap" id="bouquet-wrap">
       <img id="bouquet" src="bouquet.png" alt="Bouquet for Miso" />
     </div>
-    <div id="miso-name">miso</div>
-    <div id="message-box">
-      <div class="msg-line">Just a reminder that you're always on my mind 🫶</div>
-      <div class="msg-line">You make everything feel a little softer ✨</div>
-      <div class="msg-line">Always lucky to have you, Miso 🤍</div>
-      <div class="msg-line">Keep smiling, it suits you so well 💐</div>
+    <div id="text-section">
+      <div id="miso-name">miso</div>
+      <div id="message-box">
+        <div class="msg-line">Just a reminder that you're always on my mind 🫶</div>
+        <div class="msg-line">You make everything feel a little softer ✨</div>
+        <div class="msg-line">Always lucky to have you, Miso 🤍</div>
+        <div class="msg-line">Keep smiling, it suits you so well 💐</div>
+      </div>
     </div>
   </div>
 
@@ -197,7 +190,6 @@
     window.addEventListener("resize", resize);
     resize();
 
-    // نجوم رباعية لامعة
     const sparkles = Array.from({ length: 34 }, () => ({
       x: Math.random(),
       y: Math.random() * 0.85,
@@ -243,20 +235,19 @@
         const progress = Math.min(1, elapsed / REVEAL_MS);
         const ease = easeInOut(progress);
 
-        const topHiddenPercent = (1 - ease) * 100;
-        bouquetEl.style.clipPath = `inset(${topHiddenPercent}% 0 0 0)`;
+        bouquetEl.style.clipPath = `inset(${(1 - ease) * 100}% 0 0 0)`;
 
         if (progress >= 1 && !bouquetWrap.classList.contains("floating")) {
           bouquetWrap.classList.add("floating");
         }
 
-        const rect = bouquetWrap.getBoundingClientRect();
-        if (progress < 1) {
+        const rect = bouquetEl.getBoundingClientRect();
+        if (progress < 1 && rect.height > 0) {
           const cx = rect.left + rect.width / 2;
-          const bottomY = rect.bottom - 18;
-          const topY = rect.top + 20;
+          const bottomY = rect.bottom - 10;
+          const topY = rect.top + 10;
           const y = bottomY + (topY - bottomY) * ease;
-          const sway = Math.sin(ease * Math.PI * 4.5) * (Math.min(125, rect.width * 0.42) * (1 - ease * 0.25));
+          const sway = Math.sin(ease * Math.PI * 4.5) * (Math.min(90, rect.width * 0.35) * (1 - ease * 0.25));
           cometTrail.push({ x: cx + sway, y, life: 1 });
         }
 
@@ -277,16 +268,14 @@
           const head = cometTrail[cometTrail.length - 1];
           if (head.life > 0.2) {
             ctx.beginPath();
-            ctx.arc(head.x, head.y, 18, 0, Math.PI * 2);
+            ctx.arc(head.x, head.y, 16, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(120, 95, 85, ${0.45 * head.life})`;
             ctx.fill();
-
             ctx.beginPath();
-            ctx.arc(head.x, head.y, 8, 0, Math.PI * 2);
+            ctx.arc(head.x, head.y, 6, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(255, 225, 205, ${0.8 * head.life})`;
             ctx.fill();
-
-            drawStar(head.x, head.y, 20 * head.life, "#fffaf0", head.life);
+            drawStar(head.x, head.y, 16 * head.life, "#fffaf0", head.life);
           }
         }
 
